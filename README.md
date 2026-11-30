@@ -247,6 +247,14 @@ const adonPaulTomy = {
 
 </div>
 
+## 🛡️ TryHackMe Journey
+
+<div align="center">
+
+[![TryHackMe stats for Re4r0](assets/tryhackme.svg)](https://tryhackme.com/p/Re4r0)
+
+</div>
+
 ## 🎓 Certifications & Training
 
 <div align="center">

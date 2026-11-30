@@ -1,0 +1,40 @@
+name: Refresh TryHackMe card
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/tryhackme.yml"
+      - "scripts/update_tryhackme_card.py"
+
+concurrency:
+  group: tryhackme-card
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Fetch profile and render SVG
+        run: python3 scripts/update_tryhackme_card.py
+      - name: Publish card if stats changed
+        run: |
+          git add assets/tryhackme.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh TryHackMe profile card"
+          git pull --rebase origin main
+          git push origin HEAD:main
